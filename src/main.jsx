@@ -1,10 +1,7 @@
-import React, {useEffect,useState} from 'react';
+import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import './index.css';
-import {supabase} from './lib/supabase';
-function App(){
- const [status,setStatus]=useState('Verificando conexão...');
- useEffect(()=>{let active=true;supabase.auth.getSession().then(async ({error})=>{if(error)throw error;const {error:healthError}=await supabase.auth.getUser();if(active)setStatus(healthError?'Sessão não autenticada; teste remoto pendente.':'Sessão autenticada.');}).catch(()=>{if(active)setStatus('Falha na verificação.');});return()=>{active=false};},[]);
- return <main className="p-6"><h1>Ótica Ouro — Ambiente técnico</h1><p role="status">{status}</p></main>;
-}
+import './central.css';
+const modules=[['contatos','Contatos do Dia',6.15,26.7],['agenda','Agenda de Exames',52.25,26.7],['crm','Clientes e CRM',6.15,46.9],['vendas','Vendas e Orçamentos',52.25,46.9],['estoque','Estoque',6.15,67.3],['relatorios','Relatórios',52.25,67.3]];
+function App(){const [selected,setSelected]=useState(null);return selected?<main className="module"><button onClick={()=>setSelected(null)}>Voltar à Central</button><h1>{selected[1]}</h1><p>Módulo em implementação.</p></main>:<main className="central"><img src="/central-oficial.webp" alt="Ótica Ouro Santa Luzia — Central de Comandos"/>{modules.map(m=><button key={m[0]} aria-label={m[1]} className="hotspot" style={{left:m[2]+'%',top:m[3]+'%'}} onClick={()=>setSelected(m)}/>)}<span className="counter" aria-label="Contagem ainda indisponível">—</span></main>}
 createRoot(document.getElementById('root')).render(<App/>);
