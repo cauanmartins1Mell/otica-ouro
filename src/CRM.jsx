@@ -1,0 +1,10 @@
+import React,{useEffect,useState} from 'react';
+import {supabase} from './lib/supabase';
+const fields=[['nome','Nome','text'],['nascimento','Nascimento','date'],['telefone','Telefone','tel'],['whatsapp','WhatsApp','tel'],['email','E-mail','email'],['bairro','Bairro','text'],['cidade','Cidade','text'],['proximo_contato','Próximo contato','date'],['observacoes','Observações','text']];
+export default function CRM(){
+ const [rows,setRows]=useState([]),[form,setForm]=useState({}),[search,setSearch]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
+ async function load(){const {data,error}=await supabase.from('clientes').select('*').order('nome');if(error)setMessage(error.message);else setRows(data);}
+ useEffect(()=>{load()},[]);
+ async function save(e){e.preventDefault();setBusy(true);setMessage('');const payload=Object.fromEntries(fields.map(([k])=>[k,form[k]||null]));const q=form.id?supabase.from('clientes').update(payload).eq('id',form.id):supabase.from('clientes').insert(payload);const {data,error}=await q.select('id');if(error||!data?.length)setMessage(error?.message||'Sem permissão para salvar.');else{setForm({});setMessage('Cliente salvo.');await load();}setBusy(false);}
+ return <section><input aria-label="Buscar cliente" placeholder="Buscar nome ou telefone" value={search} onChange={e=>setSearch(e.target.value)}/><form onSubmit={save} className="grid gap-3 my-4 max-w-xl">{fields.map(([k,label,type])=><label key={k}>{label}<input className="block w-full text-black p-2 rounded" type={type} required={k==='nome'} value={form[k]||''} onChange={e=>setForm({...form,[k]:e.target.value})}/></label>)}<button disabled={busy}>{form.id?'Salvar alterações':'Cadastrar cliente'}</button><button type="button" onClick={()=>setForm({})}>Novo cadastro</button></form><p role="status">{message}</p>{rows.filter(r=>[r.nome,r.telefone,r.whatsapp].some(v=>String(v||'').toLowerCase().includes(search.toLowerCase()))).map(r=><article key={r.id} className="border-b border-yellow-700 py-3"><strong>{r.nome}</strong><p>{r.telefone}</p><button onClick={()=>setForm(r)}>Editar</button></article>)}</section>;
+}
