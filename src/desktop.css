@@ -16,3 +16,11 @@
 .central .counter{left:30%;top:34%;width:3%;font-size:16px}
 }
 @media(min-width:1024px) and (orientation:landscape){.central{width:min(90vw,1100px,calc((100dvh - 64px)*1.48));margin:0 auto;aspect-ratio:2/1.35}.central::before,.central::after{background-size:52% auto}.central .hotspot{width:24%;height:21%}.central .hotspot:nth-of-type(1),.central .hotspot:nth-of-type(4){left:11%!important}.central .hotspot:nth-of-type(2),.central .hotspot:nth-of-type(5){left:38%!important}.central .hotspot:nth-of-type(3),.central .hotspot:nth-of-type(6){left:65%!important}.central .counter{left:31%;width:3%}.central time{font-size:clamp(10px,1.5vh,14px)!important}}
+
+/* TRAVE: desktop background only; retain all approved foreground geometry. */
+@media(min-width:1024px) and (orientation:landscape){
+body:has(.central)::before,body:has(.central)::after{content:"";position:fixed;left:0;right:0;pointer-events:none;z-index:-1;background-image:url('../Central de Comandos em Ouro.webp');background-repeat:no-repeat;background-size:100% auto;mask-image:linear-gradient(to right,#000 0%,#000 12%,transparent 36%,transparent 64%,#000 88%,#000 100%)}
+body:has(.central){isolation:isolate}
+body:has(.central)::before{top:0;height:24vh;background-position:center top}
+body:has(.central)::after{bottom:0;height:12vh;background-position:center bottom}
+}
