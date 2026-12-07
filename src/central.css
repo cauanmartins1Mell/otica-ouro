@@ -22,3 +22,12 @@ body{margin:0;background:#080808;color:#f6d475;font-family:Arial,sans-serif}.cen
 .module a[href^="https://wa.me/"]::before{content:"";width:22px;height:22px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' d='M4 20l1.3-4.1A9 9 0 1 1 8 19.3L4 20Z'/%3E%3Cpath fill='black' d='M9 7.5c-.8-.4-1.8.6-1.8 1.7 0 3 3.7 6.7 6.8 7.1 1.2.2 2.4-.8 2.5-1.7.1-.5-2.4-1.8-2.8-1.5l-1 1c-1.5-.6-2.8-1.9-3.4-3.4l.9-.9c.3-.4-.7-2.1-1.2-2.3Z'/%3E%3C/svg%3E") center/contain no-repeat}
 @media(min-width:700px){.module form{grid-template-columns:repeat(2,minmax(0,1fr))}.module form>button,.module form>div{grid-column:1/-1}}
 @media(prefers-reduced-motion:no-preference){.module button,.module a{transition:filter .15s ease}.module button:hover,.module a:hover{filter:brightness(1.12)}}
+
+/* Constrain native iOS date controls and grid tracks to the form width. */
+.module section,.module label{grid-template-columns:minmax(0,1fr)}
+.module form,.module article{grid-template-columns:minmax(0,1fr)}
+.module form>*,.module article>*{min-width:0;max-width:100%;box-sizing:border-box}
+.module input,.module select,.module textarea{display:block;max-width:100%;min-inline-size:0;inline-size:100%}
+.module input[type=date],.module input[type=time],.module input[type=datetime-local]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;width:100%;padding-inline:12px}
+.module input::-webkit-date-and-time-value{min-width:0;text-align:left;margin:0}
+@media(min-width:700px){.module form{grid-template-columns:repeat(2,minmax(0,1fr))}}
