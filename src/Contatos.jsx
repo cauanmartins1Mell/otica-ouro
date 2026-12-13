@@ -12,7 +12,7 @@ function CentralOportunidades({rows,clients,onHistory,onSchedule}) {
  const [cliente,setCliente]=useState(null),[textos,setTextos]=useState([]);
  function abrir(id){const c=clients.find(x=>x.id===id);if(!c)return;setCliente(c);setTextos(mensagens(categoria,c.nome));}
  useEffect(()=>{if(cliente)ficha.current?.scrollIntoView({behavior:'smooth',block:'start'})},[cliente]);
- useEffect(()=>{if(categoria===null)return;const frame=requestAnimationFrame(()=>{painel.current?.focus({preventScroll:true});painel.current?.scrollIntoView({behavior:'smooth',block:'center'})});return()=>cancelAnimationFrame(frame)},[categoria]);
+ useEffect(()=>{if(categoria===null)return;const frame=requestAnimationFrame(()=>{painel.current?.focus({preventScroll:true});painel.current?.scrollIntoView({behavior:categoria===0?'instant':'smooth',block:categoria===0?'start':'center'})});return()=>cancelAnimationFrame(frame)},[categoria]);
  const [dados,setDados]=useState(null),[erroDados,setErroDados]=useState('');
  useEffect(()=>{let ativo=true;async function consultar(){const [e,v,p]=await Promise.all([supabase.from('exames').select('id,cliente_id,horario,status,renovacao_recomendada').order('horario',{ascending:false}),supabase.from('vendas').select('id,cliente_id,descricao,status,criado_em,entregue_em').order('criado_em',{ascending:false}),supabase.from('contatos').select('cliente_id').in('status',pending)]);if(!ativo)return;const erro=e.error||v.error||p.error;if(erro){setErroDados(erro.message);return}setDados({exames:e.data,vendas:v.data,pendencias:p.data})}consultar();return()=>{ativo=false}},[rows]);
  const limite=new Date(today()+'T12:00:00Z');limite.setUTCDate(limite.getUTCDate()+30);
